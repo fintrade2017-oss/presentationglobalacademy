@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Academy Basketball - Resumen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+            position: relative;
+        }
+        
+        .logo-container {
+            margin-bottom: 25px;
+        }
+        
+        .logo {
+            max-width: 300px;
+            height: auto;
+            filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.3));
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .lang-btn.active {
+            background: #f0ad4e;
+            color: #333;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #f0ad4e;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+        
+        ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 5px solid #f0ad4e;
+            margin: 15px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            height: 70vh;
+            margin: 0 auto 30px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .video-title {
+            font-size: 4rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .video-subtitle {
+            font-size: 1.8rem;
+            max-width: 1000px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        
+        .logo-video {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            width: 120px;
+            height: auto;
+            filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.5));
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-video:hover {
+            transform: translateX(-50%) scale(1.1);
+        }
+        
+        .parental-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid #f59e0b;
+        }
+        
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 50;
+            min-width: 200px;
+            display: none;
+            color: #333;
+        }
+        
+        .language-dropdown.show {
+            display: block;
+        }
+        
+        .language-option {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            color: #333;
+        }
+        
+        .language-option:hover {
+            background: #f3f4f6;
+        }
+        
+        .language-option.active {
+            background: #e5e7eb;
+            font-weight: 600;
+        }
+        
+        .alliance-section {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .alliance-title {
+            font-size: 2.5rem;
+            color: #0369a1;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .alliance-subtitle {
+            font-size: 1.3rem;
+            color: #0c4a6e;
+            margin-bottom: 30px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .logo-alliance {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+        
+        .logo-alliance img {
+            height: 120px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-alliance img:hover {
+            transform: scale(1.05);
+        }
+        
+        .vs-badge {
+            background: #f59e0b;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .alliance-description {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .alliance-description p {
+            color: #334155;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .alliance-description ul {
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .alliance-description li {
+            margin-bottom: 10px;
+            color: #475569;
+        }
+        
+        .alliance-description strong {
+            color: #0369a1;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                max-width: 250px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .language-selector {
+                position: static;
+                margin-bottom: 20px;
+                justify-content: center;
+            }
+            
+            .video-title {
+                font-size: 2.5rem;
+            }
+            
+            .video-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .video-container {
+                height: 50vh;
+            }
+            
+            .logo-video {
+                width: 80px;
+                top: 20px;
+            }
+            
+            .alliance-title {
+                font-size: 2rem;
+            }
+            
+            .alliance-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .logo-alliance {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .logo-alliance img {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Section -->
+    <div class="video-container">
+        <video autoplay muted loop playsinline>
+            <source src="video/basquet3.mp4" type="video/mp4">
+            Tu navegador no soporta el video de HTML5.
+        </video>
+        <img src="images/logo.png" alt="Global Academy Basketball" class="logo-video">
+        <div class="video-overlay">
+            <h1 class="video-title">GLOBAL ACADEMY BASQUETBALL</h1>
+            <p class="video-subtitle">Formando campeones con visión global</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="es">ES</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            
+            <div class="logo-container">
+                <img src="images/logo.png" alt="Global Academy Logo" class="logo">
+            </div>
+            <h1>Global Academy Basketball</h1>
+            <p class="subtitle" data-es="Formando campeones con visión global" data-en="Forming champions with a global vision">Formando campeones con visión global</p>
+        </header>
+        
+        <!-- Alliance Section -->
+        <section class="alliance-section">
+            <h2 class="alliance-title" data-es="Alianza Europa-China" data-en="Europe-China Alliance">Alianza Europa-China</h2>
+            <p class="alliance-subtitle" data-es="Conectando el baloncesto europeo con el mercado chino a través de una alianza estratégica con Beijing Ducks" 
+               data-en="Connecting European basketball with the Chinese market through a strategic alliance with Beijing Ducks">
+               Conectando el baloncesto europeo con el mercado chino a través de una alianza estratégica con Beijing Ducks
+            </p>
+            
+            <div class="logo-alliance">
+                <img src="images/logo.png" alt="Global Academy Basketball" data-es="Global Academy Basketball" data-en="Global Academy Basketball">
+                <div class="vs-badge" data-es="VS" data-en="VS">VS</div>
+                <img src="images/Beijing_Ducks.png" alt="Beijing Ducks" data-es="Beijing Ducks" data-en="Beijing Ducks">
+            </div>
+            
+            <div class="alliance-description">
+                <p data-es="Global Academy Basketball nace con la visión de crear un puente entre Europa y China, desarrollando talentos baloncestísticos con una perspectiva global." 
+                   data-en="Global Academy Basketball is born with the vision of creating a bridge between Europe and China, developing basketball talents with a global perspective.">
+                   Global Academy Basketball nace con la visión de crear un puente entre Europa y China, desarrollando talentos baloncestísticos con una perspectiva global.
+                </p>
+                
+                <ul>
+                    <li data-es="<strong>Base en Catalunya:</strong> Club en Barcelona como centro de operaciones en Europa" 
+                        data-en="<strong>Base in Catalonia:</strong> Club in Barcelona as European operations center">
+                        <strong data-es="Base en Catalunya:" data-en="Base in Catalonia:">Base en Catalunya:</strong> Club en Barcelona como centro de operaciones en Europa
+                    </li>
+                    <li data-es="<strong>Segunda sede en Madrid:</strong> Expansión hacia el centro de España" 
+                        data-en="<strong>Second headquarters in Madrid:</strong> Expansion towards central Spain">
+                        <strong data-es="Segunda sede en Madrid:" data-en="Second headquarters in Madrid:">Segunda sede en Madrid:</strong> Expansión hacia el centro de España
+                    </li>
+                    <li data-es="<strong>Alianza estratégica con Beijing Ducks:</strong> Colaboración para el desarrollo en China" 
+                        data-en="<strong>Strategic alliance with Beijing Ducks:</strong> Collaboration for development in China">
+                        <strong data-es="Alianza estratégica con Beijing Ducks:" data-en="Strategic alliance with Beijing Ducks:">Alianza estratégica con Beijing Ducks:</strong> Colaboración para el desarrollo en China
+                    </li>
+                    <li data-es="<strong>Intercambio cultural y deportivo:</strong> Programas de formación conjuntos" 
+                        data-en="<strong>Cultural and sports exchange:</strong> Joint training programs">
+                        <strong data-es="Intercambio cultural y deportivo:" data-en="Cultural and sports exchange:">Intercambio cultural y deportivo:</strong> Programas de formación conjuntos
+                    </li>
+                    <li data-es="<strong>Escouting internacional:</strong> Identificación de talentos en ambos continentes" 
+                        data-en="<strong>International scouting:</strong> Talent identification on both continents">
+                        <strong data-es="Escouting internacional:" data-en="International scouting:">Escouting internacional:</strong> Identificación de talentos en ambos continentes
+                    </li>
+                </ul>
+            </div>
+        </section>
+        
+        <div class="card">
+            <h2 data-es="Misión" data-en="Mission">Misión</h2>
+            <p data-es="Desarrollar jugadores de élite a través de un programa integral que combine entrenamiento de alto rendimiento, formación académica y valores humanos, preparándolos para competir a nivel internacional." 
+               data-en="To develop elite players through a comprehensive program that combines high-performance training, academic education, and human values, preparing them to compete at an international level.">
+               Desarrollar jugadores de élite a través de un programa integral que combine entrenamiento de alto rendimiento, formación académica y valores humanos, preparándolos para competir a nivel internacional.
+            </p>
+        </div>
+        
+        <div class="card">
+            <h2 data-es="Visión" data-en="Vision">Visión</h2>
+            <p data-es="Convertirnos en la academia de baloncesto líder a nivel mundial, reconocida por nuestra excelencia en la formación de jugadores completos y por nuestra red internacional de oportunidades." 
+               data-en="To become the world's leading basketball academy, recognized for our excellence in forming complete players and for our international network of opportunities.">
+               Convertirnos en la academia de baloncesto líder a nivel mundial, reconocida por nuestra excelencia en la formación de jugadores completos y por nuestra red internacional de oportunidades.
+            </p>
+        </div>
+        
+        <div class="card">
+            <h2 data-es="Valores Fundamentales" data-en="Core Values">Valores Fundamentales</h2>
+            <ul>
+                <li>
+                    <strong data-es="Excelencia:" data-en="Excellence:">Excelencia:</strong> 
+                    <span data-es="Búsqueda constante de la máxima calidad en todos nuestros programas" 
+                          data-en="Constant pursuit of the highest quality in all our programs">
+                          Búsqueda constante de la máxima calidad en todos nuestros programas
+                    </span>
+                </li>
+                <li>
+                    <strong data-es="Disciplina:" data-en="Discipline:">Disciplina:</strong> 
+                    <span data-es="Compromiso con el trabajo duro y la superación personal" 
+                          data-en="Commitment to hard work and personal improvement">
+                          Compromiso con el trabajo duro y la superación personal
+                    </span>
+                </li>
+                <li>
+                    <strong data-es="Trabajo en Equipo:" data-en="Teamwork:">Trabajo en Equipo:</strong> 
+                    <span data-es="Fomento del espíritu colaborativo y solidaridad" 
+                          data-en="Promotion of collaborative spirit and solidarity">
+                          Fomento del espíritu colaborativo y solidaridad
+                    </span>
+                </li>
+                <li>
+                    <strong data-es="Integridad:" data-en="Integrity:">Integridad:</strong> 
+                    <span data-es="Ética deportiva y respeto en todas las acciones" 
+                          data-en="Sports ethics and respect in all actions">
+                          Ética deportiva y respeto en todas las acciones
+                    </span>
+                </li>
+                <li>
+                    <strong data-es="Innovación:" data-en="Innovation:">Innovación:</strong> 
+                    <span data-es="Métodos de entrenamiento de vanguardia" 
+                          data-en="Cutting-edge training methods">
+                          Métodos de entrenamiento de vanguardia
+                    </span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2 data-es="Programas Destacados" data-en="Featured Programs">Programas Destacados</h2>
+            <div class="highlight">
+                <h3 data-es="Programa de Alto Rendimiento" data-en="High Performance Program">Programa de Alto Rendimiento</h3>
+                <p data-es="Entrenamiento intensivo para jugadores profesionales con preparación física, técnica y táctica avanzada." 
+                   data-en="Intensive training for professional players with advanced physical, technical, and tactical preparation.">
+                   Entrenamiento intensivo para jugadores profesionales con preparación física, técnica y táctica avanzada.
+                </p>
+            </div>
+            
+            <div class="highlight">
+                <h3 data-es="Academia Juvenil" data-en="Youth Academy">Academia Juvenil</h3>
+                <p data-es="Formación integral para jóvenes talentos (12-18 años) combinando entrenamiento deportivo y educación académica." 
+                   data-en="Comprehensive training for young talents (12-18 years) combining sports training and academic education.">
+                   Formación integral para jóvenes talentos (12-18 años) combinando entrenamiento deportivo y educación académica.
+                </p>
+            </div>
+            
+            <div class="highlight">
+                <h3 data-es="Programa Internacional" data-en="International Program">Programa Internacional</h3>
+                <p data-es="Convenios con ligas y universidades de todo el mundo para oportunidades de becas y desarrollo profesional." 
+                   data-en="Agreements with leagues and universities worldwide for scholarship and professional development opportunities.">
+                   Convenios con ligas y universidades de todo el mundo para oportunidades de becas y desarrollo profesional.
+                </p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 data-es="Instalaciones de Elite" data-en="Elite Facilities">Instalaciones de Elite</h2>
+            <ul>
+                <li data-es="8 canchas de baloncesto profesionales con piso flotante" 
+                    data-en="8 professional basketball courts with floating floors">
+                    8 canchas de baloncesto profesionales con piso flotante
+                </li>
+                <li data-es="Centro de medicina deportiva y fisioterapia" 
+                    data-en="Sports medicine and physiotherapy center">
+                    Centro de medicina deportiva y fisioterapia
+                </li>
+                <li data-es="Área de entrenamiento funcional y weights" 
+                    data-en="Functional training and weights area">
+                    Área de entrenamiento funcional y weights
+                </li>
+                <li data-es="Sala de videoanálisis con tecnología avanzada" 
+                    data-en="Video analysis room with advanced technology">
+                    Sala de videoanálisis con tecnología avanzada
+                </li>
+                <li data-es="Residencias estudiantiles con todas las comodidades" 
+                    data-en="Student residences with all amenities">
+                    Residencias estudiantiles con todas las comodidades
+                </li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2 data-es="Modelo Educativo" data-en="Educational Model">Modelo Educativo</h2>
+            <p data-es="Combinamos el entrenamiento deportivo de alto nivel con educación académica de excelencia:" 
+               data-en="We combine high-level sports training with excellent academic education:">
+               Combinamos el entrenamiento deportivo de alto nivel con educación académica de excelencia:
+            </p>
+            <ul>
+                <li data-es="Programa académico acreditado internacionalmente" 
+                    data-en="Internationally accredited academic program">
+                    Programa académico acreditado internacionalmente
+                </li>
+                <li data-es="Tutores personalizados para seguimiento educativo" 
+                    data-en="Personalized tutors for educational follow-up">
+                    Tutores personalizados para seguimiento educativo
+                </li>
+                <li data-es="Flexibilidad horaria para competiciones" 
+                    data-en="Schedule flexibility for competitions">
+                    Flexibilidad horaria para competiciones
+                </li>
+                <li data-es="Preparación para acceso a universidades de élite" 
+                    data-en="Preparation for access to elite universities">
+                    Preparación para acceso a universidades de élite
+                </li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2 data-es="Alcance Global" data-en="Global Reach">Alcance Global</h2>
+            <p data-es="Con presencia en 5 continentes y más de 20 países, nuestra red internacional incluye:" 
+               data-en="With presence in 5 continents and more than 20 countries, our international network includes:">
+               Con presencia en 5 continentes y más de 20 países, nuestra red internacional incluye:
+            </p>
+            <ul>
+                <li data-es="Convenios con más de 50 universidades" 
+                    data-en="Agreements with more than 50 universities">
+                    Convenios con más de 50 universidades
+                </li>
+                <li data-es="Participación en torneos internacionales" 
+                    data-en="Participation in international tournaments">
+                    Participación en torneos internacionales
+                </li>
+                <li data-es="Programa de intercambios deportivos" 
+                    data-en="Sports exchange program">
+                    Programa de intercambios deportivos
+                </li>
+                <li data-es="Scouts de la NBA y ligas europeas asociados" 
+                    data-en="Associated NBA and European leagues scouts">
+                    Scouts de la NBA y ligas europeas asociados
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Parental Control Section -->
+        <section class="parental-section rounded-xl p-6 mb-6 card-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-yellow-500 rounded-full p-2 mr-3">
+                    <i class="fas fa-shield-alt text-white text-xl"></i>
+                </div>
+                <h3 class="font-bold text-lg text-gray-800" data-es="Control Parental Obligatorio" data-en="Mandatory Parental Control">Control Parental Obligatorio</h3>
+            </div>
+            
+            <div class="bg-white rounded-lg p-4 mb-4">
+                <p class="text-sm text-gray-700 mb-3">
+                    <i class="fas fa-exclamation-triangle text-yellow-500 mr-2"></i>
+                    <span data-es="Importante:" data-en="Important:">Importante:</span> <span data-es="Todos los solicitantes son menores de edad. Debemos verificar que los padres/tutores legales autorizan esta solicitud." 
+                          data-en="All applicants are minors. We must verify that parents/legal guardians authorize this application.">
+                          Todos los solicitantes son menores de edad. Debemos verificar que los padres/tutores legales autorizan esta solicitud.
+                    </span>
+                </p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1" data-es="Nombre Completo del Padre/Madre/Tutor" data-en="Full Name of Parent/Guardian">Nombre Completo del Padre/Madre/Tutor</label>
+                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500" placeholder="Ej: Ana García López" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1" data-es="Email de Contacto del Padre/Madre" data-en="Parent/Guardian Contact Email">Email de Contacto del Padre/Madre</label>
+                        <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500" placeholder="padre@email.com" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1" data-es="Teléfono de Contacto del Padre/Madre" data-en="Parent/Guardian Contact Phone">Teléfono de Contacto del Padre/Madre</label>
+                        <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500" placeholder="+34 600 000 000" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1" data-es="Relación con el Jugador" data-en="Relationship to Player">Relación con el Jugador</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500" required>
+                            <option value="" data-es="Seleccionar" data-en="Select">Seleccionar</option>
+                            <option value="father" data-es="Padre" data-en="Father">Padre</option>
+                            <option value="mother" data-es="Madre" data-en="Mother">Madre</option>
+                            <option value="guardian" data-es="Tutor Legal" data-en="Legal Guardian">Tutor Legal</option>
+                            <option value="other" data-es="Otro" data-en="Other">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-3 rounded-lg">
+                        <label class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-2 h-5 w-5 text-yellow-600 rounded focus:ring-yellow-500" required>
+                            <span class="text-sm text-gray-700" data-es="Declaro bajo juramento que soy el padre/madre/tutor legal del jugador mencionado y autorizo expresamente a Global Academy Basquetball a:
+                                <ul class="list-disc pl-5 mt-2 space-y-1">
+                                    <li data-es="Recopilar y procesar los datos personales de mi hijo/a" data-en="Collect and process my child's personal data">Recopilar y procesar los datos personales de mi hijo/a</li>
+                                    <li data-es="Analizar el video subido para evaluación de becas" data-en="Analyze the uploaded video for scholarship evaluation">Analizar el video subido para evaluación de becas</li>
+                                    <li data-es="Contactarme para cualquier información adicional" data-en="Contact me for any additional information">Contactarme para cualquier información adicional</li>
+                                    <li data-es="Compartir la información con entrenadores para evaluación" data-en="Share the information with coaches for evaluation">Compartir la información con entrenadores para evaluación</li>
+                                </ul>
+                                <span data-es="Entiendo que puedo revocar este consentimiento en cualquier momento." data-en="I understand that I can revoke this consent at any time.">Entiendo que puedo revocar este consentimiento en cualquier momento.</span>
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <div class="bg-green-50 p-3 rounded-lg">
+                        <label class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-2 h-5 w-5 text-green-600 rounded focus:ring-green-500" required>
+                            <span class="text-sm text-gray-700" data-es="He leído y acepto la Política de Protección de Datos y el Aviso de Privacidad de Global Academy Basquetball." 
+                                  data-en="I have read and accept the Data Protection Policy and Privacy Notice of Global Academy Basketball.">
+                                He leído y acepto la Política de Protección de Datos y el Aviso de Privacidad de Global Academy Basquetball.
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1" data-es="Firma Digital (Nombre completo)" data-en="Digital Signature (Full Name)">Firma Digital (Nombre completo)</label>
+                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500" placeholder="Escriba su nombre completo como firma digital" required>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <p data-es="Global Academy Basketball © 2023 | Transformando talentos en leyendas del baloncesto" 
+               data-en="Global Academy Basketball © 2023 | Transforming talents into basketball legends">
+               Global Academy Basketball © 2023 | Transformando talentos en leyendas del baloncesto
+            </p>
+            <p>contacto@globalbasketball.academy | +1 (800) BASKET</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const htmlTag = document.documentElement;
+            
+            // Function to update language
+            function updateLanguage(lang) {
+                // Update HTML lang attribute
+                htmlTag.setAttribute('lang', lang);
+                
+                // Update active button
+                langButtons.forEach(btn => {
+                    if (btn.getAttribute('data-lang') === lang) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+                
+                // Update all translatable elements
+                document.querySelectorAll('[data-es]').forEach(element => {
+                    if (element.hasAttribute(`data-${lang}`)) {
+                        // Para elementos con HTML complejo (como <strong>), necesitamos reemplazar el contenido completo
+                        if (element.innerHTML.includes('<strong>')) {
+                            // Si contiene HTML, reemplazamos el contenido completo
+                            element.innerHTML = element.getAttribute(`data-${lang}`);
+                        } else {
+                            // Si es solo texto, actualizamos el texto
+                            element.textContent = element.getAttribute(`data-${lang}`);
+                        }
+                    }
+                });
+                
+                // Save language preference
+                localStorage.setItem('preferredLanguage', lang);
+            }
+            
+            // Check for saved language preference or default to Spanish
+            const savedLanguage = localStorage.getItem('preferredLanguage') || 'es';
+            updateLanguage(savedLanguage);
+            
+            // Add click event to language buttons
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const selectedLang = this.getAttribute('data-lang');
+                    updateLanguage(selectedLang);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
